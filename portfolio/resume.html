@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>城乡规划 · 实习简历</title>
+<style>
+  @font-face{ font-family:"SansSC"; src:url("fonts/NotoSansSC-Light.ttf") format("truetype"); font-weight:300; font-display:block; }
+  @font-face{ font-family:"SansSC"; src:url("fonts/NotoSansSC-SemiBold.ttf") format("truetype"); font-weight:600; font-display:block; }
+  @font-face{ font-family:"SerifSC"; src:url("fonts/NotoSerifSC-Medium.ttf") format("truetype"); font-weight:500; font-display:block; }
+
+  @page { size: A4; margin: 0; }
+
+  :root{
+    --paper:#F8F4EC;
+    --ink:#241F18;
+    --body:#3B352B;
+    --muted:#7A7263;
+    --faint:#A79E8D;
+    --line:rgba(70,58,42,.20);
+    --accent:#8C6A45;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html,body{
+    font-variant-numeric:tabular-nums;
+    background:#E7E2D8;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    font-kerning:normal; text-rendering:geometricPrecision;
+  }
+
+  .page{
+    position:relative;
+    width:210mm; height:297mm;
+    padding:14mm 16mm 13mm 16mm;
+    background:
+      linear-gradient(157deg, #FDFBF6 0%, #F8F3EA 52%, #F4EEE2 100%);
+    color:var(--body);
+    font-family:"SansSC","Noto Sans SC","Microsoft YaHei",sans-serif;
+    font-weight:300;
+    overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+
+  /* ============ 页眉 ============ */
+  .header{
+    display:grid;
+    grid-template-columns: 1fr 32mm;
+    column-gap:9mm;
+    align-items:stretch;
+  }
+  .left-col{
+    display:flex; flex-direction:column;
+    height:41mm;
+    justify-content:space-between;
+  }
+
+  .contact{
+    display:grid; grid-template-columns:auto auto; column-gap:14mm; row-gap:3.4mm;
+    justify-content:start; align-content:start;
+  }
+  .contact .ci{ display:flex; align-items:baseline; font-size:11.1pt; letter-spacing:.4px; color:var(--body); }
+  .contact .k{
+    font-family:"SansSC","Microsoft YaHei",sans-serif; font-weight:300;
+    font-size:9.2pt; color:var(--faint); letter-spacing:1.4px; margin-right:2mm;
+    white-space:nowrap;
+  }
+
+  .photo{
+    width:32mm; height:41mm; overflow:hidden;
+    background:#E4DACA;
+    box-shadow:0 0 0 .5pt rgba(70,58,42,.26);
+  }
+  .photo img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    filter:saturate(.94) contrast(1.02);
+  }
+
+  /* ============ 大标题 ============ */
+  .masthead{
+    display:flex; align-items:flex-end; justify-content:space-between;
+    padding-right:1mm;
+  }
+  .cn-title{
+    font-family:"SerifSC","Noto Serif SC",SimSun,serif;
+    font-weight:500;
+    font-size:48pt; line-height:1.04; letter-spacing:6px;
+    color:var(--ink);
+  }
+  .cn-title em{ font-style:normal; color:var(--accent); }
+
+  .name-block{ text-align:right; padding-bottom:0; }
+  .cn-name{
+    font-family:"SerifSC","Noto Serif SC",SimSun,serif;
+    font-weight:500; font-size:27pt; letter-spacing:5px; color:var(--ink);
+    line-height:1;
+  }
+
+  /* ============ 主体 ============ */
+  .main{ margin-top:4.6mm; }
+
+  .row{
+    display:grid; grid-template-columns:32mm 1fr; column-gap:6mm;
+    padding:6.2mm 0 5.6mm;
+    border-top:.4pt solid var(--line);
+  }
+  
+
+  .label{ padding-top:1.15mm; }
+  .label .lbl-cn{
+    display:flex; align-items:baseline;
+    font-family:"SerifSC","Noto Serif SC",SimSun,serif;
+    font-weight:500; font-size:11.6pt; color:var(--accent);
+    letter-spacing:2.4px; line-height:1;
+  }
+  .label .lbl-cn i{
+    font-family:Georgia,serif; font-style:normal;
+    font-size:6pt; color:var(--faint);
+    letter-spacing:.6px; margin-right:2mm;
+  }
+
+  /* 条目 */
+  .item + .item{ margin-top:7.4mm; }
+  .item-head{ display:flex; align-items:baseline; justify-content:space-between; gap:4mm; }
+  .org{ font-family:"SerifSC","Noto Serif SC",SimSun,serif; font-size:14.4pt; font-weight:500; color:var(--ink); letter-spacing:.6px; }
+  .org span{ font-family:"SansSC","Microsoft YaHei",sans-serif; font-weight:300; color:var(--muted); font-size:10.3pt; letter-spacing:.4px; }
+  .date{
+    font-family:Georgia,serif; font-size:8.8pt; letter-spacing:.5px;
+    color:#99907E; white-space:nowrap; padding-top:.8mm;
+  }
+  .role{ font-size:9.9pt; color:var(--muted); letter-spacing:.4px; margin-top:2mm; }
+  .brief{
+    font-size:10.3pt; color:var(--muted); letter-spacing:.3px;
+    margin-top:2.1mm; line-height:1.45;
+  }
+  .brief b{ font-weight:600; color:var(--body); }
+  .courses{
+    font-size:9.6pt; line-height:1.85; color:var(--muted);
+    letter-spacing:.2px; margin-top:1.8mm;
+  }
+
+  ul{ list-style:none; margin-top:1.6mm; }
+  li{
+    position:relative; padding-left:3.6mm;
+    font-size:8.8pt; line-height:1.95; color:var(--body);
+    letter-spacing:.06px; text-align:justify;
+  }
+  li + li{ margin-top:.8mm; }
+  li::before{
+    content:""; position:absolute; left:0; top:2.48mm;
+    width:1.6mm; height:.5pt; background:#B9AC97;
+  }
+  b{ font-weight:600; color:var(--ink); }
+  .nw{ white-space:nowrap; }
+
+  /* 技能三栏 */
+  .skills{ display:grid; grid-template-columns:repeat(3,1fr); column-gap:5mm; }
+  .sk-h{
+    font-size:8pt; letter-spacing:2px; color:var(--faint);
+    padding-bottom:1.1mm; margin-bottom:1.4mm;
+    border-bottom:.4pt solid var(--line);
+  }
+  .sk-b{ font-size:9.9pt; line-height:2; color:var(--body); }
+  .sk-b i{ font-style:normal; color:var(--muted); }
+
+  /* 荣誉 */
+  .honor{
+    margin-top:3.2mm; padding-top:2.4mm; border-top:.4pt dashed rgba(70,58,42,.30);
+    font-size:9.4pt; line-height:1.8; color:var(--body);
+  }
+  .honor em{ font-style:normal; color:var(--faint); margin:0 2mm; }
+
+  /* 页脚 */
+  .foot{
+    margin-top:auto; display:flex; align-items:center; justify-content:space-between;
+    padding-top:2.6mm;
+  }
+  .foot .fl{ flex:1; height:.4pt; background:var(--line); }
+  .foot .ft{
+    font-family:"SerifSC","Noto Serif SC",SimSun,serif; font-weight:500;
+    font-size:7.6pt; letter-spacing:3px; color:var(--faint); padding:0 3mm; white-space:nowrap;
+  }
+  .foot .ft2{
+    font-family:Georgia,serif; font-style:italic; font-size:6.2pt;
+    letter-spacing:1.6px; color:#8C6A45; padding:0 3mm; white-space:nowrap;
+  }
+  .pfref{
+    font-size:6.2pt; color:var(--accent); letter-spacing:.4px;
+    border-bottom:.4pt solid rgba(140,106,69,.45); padding-bottom:.2mm;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 页眉：联系方式 + 大标题 + 照片 -->
+  <div class="header">
+    <div class="left-col">
+      <div class="hc-top">
+        <div class="contact">
+          <div class="ci"><span class="k">电话</span>199 8975 4234</div>
+          <div class="ci"><span class="k">邮箱</span>3395529132@qq.com</div>
+          <div class="ci"><span class="k">微信</span>H3395529132</div>
+          <div class="ci"><span class="k">出生</span>2005.10</div>
+        </div>
+      </div>
+      <div class="masthead">
+        <h1 class="cn-title">简历</h1>
+        <div class="name-block">
+          <div class="cn-name">黄宇顺</div>
+        </div>
+      </div>
+    </div>
+    <div class="photo"><img src="portrait.png" alt=""></div>
+  </div>
+
+  <div class="main">
+
+    <!-- 课程设计 -->
+    <section class="row">
+      <div class="label">
+        <div class="lbl-cn"><i>01</i>课程设计</div>
+      </div>
+      <div class="body">
+
+        <div class="item">
+          <div class="item-head">
+            <div class="org">海口高山社区村庄建设规划</div>
+          </div>
+          <div class="brief">完成 <b>16</b> 张规划图件，425 亩村域用地从 20.65 公顷整合到 23.02 公顷</div>
+        </div>
+
+        <div class="item">
+          <div class="item-head">
+            <div class="org">海口高山村村庄规划研判 <span>· 态势分析前期研究</span></div>
+          </div>
+          <div class="brief">用四象限拆解优势与短板，推演交叉策略，成稿 <b>16</b> 页汇报</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 项目实践 -->
+    <section class="row">
+      <div class="label">
+        <div class="lbl-cn"><i>02</i>项目实践</div>
+      </div>
+      <div class="body">
+
+        <div class="item">
+          <div class="item-head">
+            <div class="org">高山村文旅 IP「高高」</div>
+          </div>
+          <div class="brief">从主形象画到配件分解与材质规范，延展出 <b>6</b> 组应用场景，共 15 页方案</div>
+        </div>
+
+        <div class="item">
+          <div class="item-head">
+            <div class="org">海口历史街区与社区三维建模 <span>· SketchUp + CAD</span></div>
+          </div>
+          <div class="brief">骑楼老街、高兴里、青年理想社区三处建模，含剖立面与材质贴图</div>
+        </div>
+
+        <div class="item">
+          <div class="item-head">
+            <div class="org">网页与三维可视化作品</div>
+          </div>
+          <div class="brief">《林深见灯》三维森林小屋，以及可订阅日历的时序历 StackCal</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 教育背景 -->
+    <section class="row">
+      <div class="label">
+        <div class="lbl-cn"><i>03</i>教育背景</div>
+      </div>
+      <div class="body">
+        <div class="item">
+          <div class="item-head">
+            <div class="org">海口经济学院 <span>· 城乡规划</span></div>
+          </div>
+          <div class="role">本科 · 工学学士　雅和设计工程学院　在读大三</div>
+          <div class="courses">主修城乡规划原理　城市空间设计与表达　社区营造与实操<br>乡村振兴与整全生态设计　智慧城乡规划管理与法规　项目策划与全流程管理</div>
+        </div>
+        <div class="honor">
+          建筑工程识图职业技能等级证书（初级）
+        </div>
+      </div>
+    </section>
+
+    <!-- 技能 -->
+    <section class="row">
+      <div class="label">
+        <div class="lbl-cn"><i>04</i>技能特长</div>
+      </div>
+      <div class="body">
+        <div class="skills">
+          <div>
+            <div class="sk-h">软件与 AI</div>
+            <div class="sk-b">SketchUp、AutoCAD<br>PowerPoint · 剪映<br>ComfyUI、DeepSeek<i><br>等 AI 工具</i></div>
+          </div>
+          <div>
+            <div class="sk-h">网页与宣传</div>
+            <div class="sk-b">HTML / CSS · Three.js<br>单文件网页 · 可视化<br>宣传物料 · 展板 · 短视频</div>
+          </div>
+          <div>
+            <div class="sk-h">专业能力</div>
+            <div class="sk-b">村庄规划图件编制<br>现状调研 · 态势研判<br>方案汇报 · 图文编排</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="foot">
+    <div class="fl"></div>
+    <div class="ft">个人简历</div>
+    <div class="fl"></div>
+  </div>
+
+</div>
+</body>
+</html>

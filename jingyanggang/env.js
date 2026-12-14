@@ -1,0 +1,178 @@
+// 天空、太阳、基于天空的环境光、雾、云与夜。四套光照预设可平滑过渡；
+// 阴影相机跟随视线并对齐到纹素网格，镜头移动时阴影边缘不闪。
+import * as THREE from 'three';
+import { Sky } from 'three/addons/objects/Sky.js';
+
+// 共享 uniform：所有自定义着色器都从这里读时间、风和夜色
+export const U = {
+  uTime: { value: 0 },
+  uWind: { value: 0.5 },
+  uNight: { value: 0 },
+  uSunDir: { value: new THREE.Vector3(0.5, 0.6, 0.5) },
+};
+
+// 预设按《水浒传》第二十三回的时间线排：晌午到店 → 申牌红日相傍下山 → 夜里。
+// skyEl 是画出来的太阳高度，el 是打光的高度（比太阳略高，物体正面才读得清）。
+// 原文「万里阴云霾日光」「侵人冷雾满穹苍」，所以雾偏浓、偏冷。
+export const PRESETS = {
+  noon:       { skyEl: 40, el: 44, az: 215, sunI: 2.7, sunC: '#fff3e0', hemiS: '#cdd8e8', hemiG: '#5d5840', hemiI: 0.62, envI: 0.7,
+    turb: 6.5, ray: 1.3, mie: 0.006, mieG: 0.8, fogC: '#c6ccd3', fogD: 0.0052, exp: 0.62, night: 0,
+    cloudLit: '#f1efe9', cloudShade: '#98a1ac', cloudA: 0.86 },
+  afternoon:  { skyEl: 20, el: 24, az: 245, sunI: 2.9, sunC: '#ffe2bd', hemiS: '#d9d3d0', hemiG: '#57503c', hemiI: 0.52, envI: 0.64,
+    turb: 7.5, ray: 2.0, mie: 0.009, mieG: 0.84, fogC: '#ccbcae', fogD: 0.0062, exp: 0.66, night: 0,
+    cloudLit: '#ffe3c4', cloudShade: '#8d8792', cloudA: 0.82 },
+  dusk:       { skyEl: 3, el: 22, az: 288, sunI: 3.8, sunC: '#ff8b45', hemiS: '#e8b093', hemiG: '#3b3229', hemiI: 0.95, envI: 0.9,
+    turb: 8.5, ray: 3.0, mie: 0.012, mieG: 0.88, fogC: '#c4967f', fogD: 0.006, exp: 0.9, night: 0,
+    cloudLit: '#ffb487', cloudShade: '#7a6c79', cloudA: 0.8 },
+  night:      { skyEl: -14, el: 42, az: 205, sunI: 0.9, sunC: '#b9c8ff', hemiS: '#31466b', hemiG: '#0b0f16', hemiI: 1.1, envI: 0.6,
+    turb: 2.0, ray: 0.6, mie: 0.002, mieG: 0.8, fogC: '#101a2c', fogD: 0.0045, exp: 1.25, night: 1,
+    cloudLit: '#3a4660', cloudShade: '#141b29', cloudA: 0.42 },
+};
+const NUM = ['skyEl', 'el', 'az', 'sunI', 'hemiI', 'envI', 'turb', 'ray', 'mie', 'mieG', 'fogD', 'exp', 'night', 'cloudA'];
+const COL = ['sunC', 'hemiS', 'hemiG', 'fogC', 'cloudLit', 'cloudShade'];
+
+export function dirFrom(el, az) {
+  const e = THREE.MathUtils.degToRad(el), a = THREE.MathUtils.degToRad(az);
+  return new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e));
+}
+
+function cloudLayer(height, size) {
+  const g = new THREE.PlaneGeometry(size, size);
+  g.rotateX(Math.PI / 2);
+  const m = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false,
+    uniforms: { uTime: U.uTime, uWind: U.uWind, uLit: { value: new THREE.Color() }, uShade: { value: new THREE.Color() }, uA: { value: 0.7 }, uScale: { value: 9 / size } },
+    vertexShader: `varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: `
+      uniform float uTime, uWind, uA, uScale; uniform vec3 uLit, uShade; varying vec3 vW;
+      float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float n(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f*f*(3.0-2.0*f);
+        return mix(mix(h(i), h(i+vec2(1,0)), u.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), u.x), u.y); }
+      float fbm(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 6; i++){ s += a * n(p); p = p * 2.07 + 13.1; a *= 0.5; } return s; }
+      void main(){
+        vec2 p = vW.xz * uScale + vec2(uTime * (0.004 + uWind * 0.012), uTime * 0.002);
+        vec2 q = vec2(fbm(p), fbm(p + 5.2));
+        float d = fbm(p + q * 1.3);
+        float c = smoothstep(0.44, 0.72, d);
+        float edge = smoothstep(0.44, 0.56, d) - smoothstep(0.56, 0.86, d);
+        float fade = 1.0 - smoothstep(0.15, 0.48, length(vW.xz - cameraPosition.xz) * uScale / 9.0);
+        vec3 col = mix(uShade, uLit, clamp(0.35 + edge * 0.9 + (1.0 - c) * 0.4, 0.0, 1.0));
+        gl_FragColor = vec4(col, c * fade * uA);
+      }`,
+  });
+  const mesh = new THREE.Mesh(g, m);
+  mesh.position.y = height; mesh.renderOrder = -1; mesh.frustumCulled = false;
+  return mesh;
+}
+
+function nightDome(radius) {
+  const m = new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, transparent: true, fog: false, uniforms: { uNight: U.uNight },
+    vertexShader: `varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `
+      uniform float uNight; varying vec3 vD;
+      float h(vec3 p){ return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
+      void main(){
+        float y = max(vD.y, 0.0);
+        vec3 col = mix(vec3(0.075, 0.11, 0.2), vec3(0.008, 0.016, 0.045), pow(y, 0.5));
+        col += vec3(0.16, 0.12, 0.08) * pow(1.0 - y, 8.0);
+        vec3 c = floor(vD * 700.0);
+        col += vec3(0.8, 0.85, 1.0) * step(0.9975, h(c)) * smoothstep(0.05, 0.3, y) * (0.4 + 0.6 * h(c + 1.0));
+        gl_FragColor = vec4(col, uNight);
+      }`,
+  });
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 32, 16), m);
+  mesh.renderOrder = -2; mesh.frustumCulled = false;
+  return mesh;
+}
+
+/**
+ * createEnvironment(renderer, scene, { preset, scale })
+ * scale：场景的大致尺寸（米），决定天空、云和阴影的距离。
+ */
+export function createEnvironment(renderer, scene, { preset = 'noon', scale = 120 } = {}) {
+  const far = scale * 40;
+  const sky = new Sky(); sky.scale.setScalar(far * 0.95); sky.renderOrder = -3; sky.frustumCulled = false; scene.add(sky);
+  const dome = nightDome(far * 0.9); scene.add(dome);
+  const clouds = cloudLayer(scale * 6, far * 2.4); scene.add(clouds);
+
+  const sun = new THREE.DirectionalLight(0xffffff, 3);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(4096, 4096);
+  sun.shadow.bias = -0.0002;
+  sun.shadow.normalBias = scale * 0.0006;
+  sun.shadow.camera.near = 1; sun.shadow.camera.far = scale * 12;
+  scene.add(sun, sun.target);
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x444444, 0.5); scene.add(hemi);
+  scene.fog = new THREE.FogExp2(0xbccde2, 0.003);
+
+  // 用天空自己渲染一份环境贴图，反射和环境光才与天空同色
+  const envScene = new THREE.Scene();
+  const envSky = new Sky(); envSky.scale.setScalar(far * 0.5); envScene.add(envSky);
+  const envGround = new THREE.Mesh(new THREE.CircleGeometry(far * 0.4, 32), new THREE.MeshBasicMaterial({ color: 0x4d5a45 }));
+  envGround.rotation.x = -Math.PI / 2; envGround.position.y = -2; envScene.add(envGround);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  let envRT = null;
+
+  const cur = structuredClone(PRESETS[preset]);
+  for (const k of COL) cur[k] = new THREE.Color(PRESETS[preset][k]);
+  let from = null, to = null, t0 = 0, dur = 1, envDirty = true, ticks = 0;
+
+  function apply() {
+    const sd = dirFrom(cur.skyEl, cur.az);
+    for (const s of [sky, envSky]) {
+      const u = s.material.uniforms;
+      u.turbidity.value = cur.turb; u.rayleigh.value = cur.ray; u.mieCoefficient.value = cur.mie; u.mieDirectionalG.value = cur.mieG;
+      u.sunPosition.value.copy(sd);
+    }
+    U.uSunDir.value.copy(dirFrom(cur.el, cur.az));
+    sun.color.copy(cur.sunC); sun.intensity = cur.sunI;
+    hemi.color.copy(cur.hemiS); hemi.groundColor.copy(cur.hemiG); hemi.intensity = cur.hemiI;
+    scene.fog.color.copy(cur.fogC); scene.fog.density = cur.fogD * (120 / scale);
+    renderer.toneMappingExposure = cur.exp;
+    U.uNight.value = cur.night;
+    scene.environmentIntensity = cur.envI;
+    const cu = clouds.material.uniforms;
+    cu.uLit.value.copy(cur.cloudLit); cu.uShade.value.copy(cur.cloudShade); cu.uA.value = cur.cloudA;
+    envGround.material.color.setRGB(0.34, 0.3, 0.2).multiplyScalar(1 - cur.night * 0.9);
+    sky.visible = cur.night < 0.995;
+  }
+  function regenEnv() {
+    envRT?.dispose();
+    envRT = pmrem.fromScene(envScene, 0, 1, far);
+    scene.environment = envRT.texture;
+  }
+  apply(); regenEnv();
+
+  return {
+    sun, hemi, current: preset,
+    /** 切到另一套预设，seconds 秒内平滑过渡。 */
+    set(name, seconds = 2.5) {
+      if (!PRESETS[name]) return;
+      this.current = name;
+      from = { ...cur }; for (const k of COL) from[k] = cur[k].clone();
+      to = PRESETS[name]; t0 = performance.now() / 1000; dur = Math.max(seconds, 0.001);
+      if (Math.abs(to.az - from.az) > 180) from.az += to.az > from.az ? 360 : -360;
+    },
+    update(camera, target) {
+      if (to) {
+        const k = Math.min((performance.now() / 1000 - t0) / dur, 1), e = k * k * (3 - 2 * k);
+        for (const n of NUM) cur[n] = THREE.MathUtils.lerp(from[n], to[n], e);
+        for (const c of COL) cur[c].copy(from[c]).lerp(new THREE.Color(to[c]), e);
+        apply();
+        if (++ticks % 6 === 0 || k >= 1) envDirty = true;   // PMREM 很贵，每 6 帧刷一次
+        if (k >= 1) to = null;
+      }
+      if (envDirty) { regenEnv(); envDirty = false; }
+      // 阴影视锥按视距定大小、跟随目标，并对齐到纹素网格
+      const half = THREE.MathUtils.clamp(camera.position.distanceTo(target) * 0.85, scale * 0.25, scale * 4);
+      const sc = sun.shadow.camera;
+      if (sc.right !== half) { sc.left = -half; sc.right = half; sc.top = half; sc.bottom = -half; sc.updateProjectionMatrix(); }
+      const texel = (2 * half) / sun.shadow.mapSize.x;
+      sun.target.position.set(Math.round(target.x / texel) * texel, 0, Math.round(target.z / texel) * texel);
+      sun.position.copy(sun.target.position).addScaledVector(U.uSunDir.value, scale * 6);
+      sun.target.updateMatrixWorld();
+      dome.position.copy(camera.position);
+    },
+  };
+}

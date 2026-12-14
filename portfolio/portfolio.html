@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>黄宇顺 · 作品集 2026</title>
+<style>
+  @font-face{ font-family:"SansSC"; src:url("fonts/NotoSansSC-Light.ttf") format("truetype"); font-weight:300; }
+  @font-face{ font-family:"SansSC"; src:url("fonts/NotoSansSC-SemiBold.ttf") format("truetype"); font-weight:600; }
+  @font-face{ font-family:"SerifSC"; src:url("fonts/NotoSerifSC-Medium.ttf") format("truetype"); font-weight:500; }
+
+  @page{ size:A4 landscape; margin:0; }
+
+  :root{
+    --paper:#F8F4EC;
+    --ink:#241F18;
+    --body:#3B352B;
+    --muted:#7A7263;
+    --faint:#A79E8D;
+    --line:rgba(70,58,42,.22);
+    --accent:#8C6A45;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html,body{ background:#E7E2D8; -webkit-print-color-adjust:exact; print-color-adjust:exact;
+    font-kerning:normal; text-rendering:geometricPrecision; }
+
+  .sheet{
+    position:relative; width:297mm; height:210mm; overflow:hidden;
+    background:linear-gradient(157deg,#FDFBF6 0%,#F8F3EA 52%,#F4EEE2 100%);
+    color:var(--body); font-family:"SansSC","Microsoft YaHei",sans-serif; font-weight:300;
+    padding:15mm 18mm 13mm; display:flex; flex-direction:column;
+    page-break-after:always;
+  }
+  .sheet:last-child{ page-break-after:auto; }
+
+  /* 页眉 */
+  .ph{ display:flex; align-items:baseline; justify-content:space-between;
+       padding-bottom:2.6mm; border-bottom:.5pt solid var(--line); }
+  .ph .l{ font-family:Georgia,serif; font-style:italic; font-size:7.2pt; letter-spacing:.6px; color:var(--accent); }
+  .ph .r{ font-size:6.2pt; letter-spacing:2px; color:var(--faint); }
+
+  /* 页脚 */
+  .pf{ margin-top:auto; display:flex; align-items:center; gap:4mm; padding-top:3mm; }
+  .pf .line{ flex:1; height:.4pt; background:var(--line); }
+  .pf .n{ font-family:Georgia,serif; font-size:6.6pt; letter-spacing:1.4px; color:var(--faint); }
+
+  /* ---------- 封面 ---------- */
+  .cover{ display:grid; grid-template-columns:96mm 1fr; column-gap:14mm; flex:1; align-items:center; }
+  .cover .kick{
+    font-family:Georgia,serif; font-style:italic; font-size:8pt;
+    letter-spacing:1.2px; color:var(--accent); margin-bottom:6mm;
+  }
+  .cover h1{
+    font-family:Georgia,serif; font-weight:400; font-size:42pt;
+    line-height:.92; letter-spacing:-1.4px; color:var(--ink);
+  }
+  .cover h1 em{ font-style:italic; color:var(--accent); }
+  .cover .cn{
+    font-family:"SerifSC",serif; font-size:15pt; letter-spacing:5px;
+    color:var(--ink); margin-top:8mm;
+  }
+  .cover .sub{ font-size:7.4pt; letter-spacing:1.4px; color:var(--muted); margin-top:2.4mm; }
+  .cover .rule{ width:16mm; height:.6pt; background:var(--accent); margin:7mm 0 5mm; }
+  .cover .meta{ font-size:6.8pt; line-height:2.1; color:var(--muted); letter-spacing:.4px; }
+  .cover .meta b{ font-weight:600; color:var(--ink); }
+
+  .toc{ margin-top:9mm; border-top:.4pt solid var(--line); }
+  .toc .tr{ display:flex; align-items:baseline; gap:3mm; padding:2.2mm 0;
+            border-bottom:.4pt solid var(--line); }
+  .toc .tn{ font-family:Georgia,serif; font-size:6pt; color:var(--accent); letter-spacing:.8px; }
+  .toc .tt{ font-size:7.2pt; color:var(--body); letter-spacing:.6px; flex:1; }
+  .toc .tp{ font-family:Georgia,serif; font-style:italic; font-size:6pt; color:var(--faint); }
+
+  .cvimg{ position:relative; height:162mm; }
+  .cvimg img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .cvimg::after{ content:""; position:absolute; inset:0; box-shadow:inset 0 0 0 .5pt rgba(70,58,42,.28); }
+  .cvcap{
+    position:absolute; left:0; bottom:-7mm; font-size:6pt; letter-spacing:1.4px; color:var(--faint);
+  }
+
+  /* ---------- 章节页头 ---------- */
+  .shead{ display:grid; grid-template-columns:1fr auto; align-items:end; margin:7mm 0 5mm; }
+  .shead .num{ font-family:Georgia,serif; font-style:italic; font-size:9pt; color:var(--accent); letter-spacing:1px; }
+  .shead h2{
+    font-family:"SerifSC",serif; font-size:17pt; letter-spacing:1.6px;
+    color:var(--ink); margin-top:1.8mm; line-height:1.2;
+  }
+  .shead .en{ font-family:Georgia,serif; font-size:7.4pt; letter-spacing:1.6px; color:var(--faint); margin-top:1.6mm; }
+  .shead .rt{ text-align:right; font-size:6.8pt; line-height:1.95; color:var(--muted); }
+  .shead .rt b{ font-weight:600; color:var(--ink); }
+
+  /* ---------- 图件网格 ---------- */
+  .grid{ display:grid; grid-template-columns:repeat(4,1fr); column-gap:5mm; row-gap:5.5mm; }
+  .cell{ display:flex; flex-direction:column; }
+  .cell .im{ position:relative; width:100%; aspect-ratio:1/1; overflow:hidden; background:#E4DACA; }
+  .cell .im img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .cell .im::after{ content:""; position:absolute; inset:0; box-shadow:inset 0 0 0 .4pt rgba(70,58,42,.24); }
+  .cell .cap{ display:flex; align-items:baseline; gap:1.6mm; margin-top:1.6mm; }
+  .cell .no{ font-family:Georgia,serif; font-size:5.8pt; color:var(--accent); letter-spacing:.6px; }
+  .cell .tx{ font-size:6.6pt; color:var(--body); letter-spacing:.3px; }
+
+  /* ---------- 概览页 ---------- */
+  .ov{ display:grid; grid-template-columns:1fr 78mm; column-gap:12mm; }
+  .ov .big{ position:relative; height:146mm; }
+  .ov .big img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .ov .big::after{ content:""; position:absolute; inset:0; box-shadow:inset 0 0 0 .5pt rgba(70,58,42,.26); }
+  .note{ font-size:7.4pt; line-height:1.95; color:var(--body); text-align:justify; }
+  .note b{ font-weight:600; color:var(--ink); }
+  .kv{ margin-top:5mm; border-top:.4pt solid var(--line); }
+  .kv .r{ display:flex; justify-content:space-between; gap:4mm; padding:1.9mm 0; border-bottom:.4pt solid var(--line); }
+  .kv .k{ font-size:6.4pt; letter-spacing:1.2px; color:var(--faint); }
+  .kv .v{ font-size:6.8pt; color:var(--ink); text-align:right; }
+  .kv .v s{ text-decoration:none; font-family:Georgia,serif; font-size:8pt; }
+
+  .plateset{ margin-top:6mm; }
+  .plateset .ps-h{ font-size:6.4pt; letter-spacing:1.8px; color:var(--faint);
+                   padding-bottom:1.4mm; border-bottom:.4pt solid var(--line); margin-bottom:1.6mm; }
+  .plateset .ps-r{ display:flex; gap:3mm; font-size:6.5pt; line-height:1.85; }
+  .plateset .ps-r i{ font-style:normal; color:var(--accent); letter-spacing:.6px; white-space:nowrap; width:15mm; }
+  .plateset .ps-r span{ color:var(--muted); }
+
+  /* ---------- IP 页 ---------- */
+  .ipg{ display:grid; grid-template-columns:1fr 1fr 1fr; column-gap:5mm; row-gap:5mm; }
+  .ipg .wide{ grid-column:span 3; }
+  .ipcell{ display:flex; flex-direction:column; }
+  .ipcell img{ width:100%; display:block; box-shadow:0 0 0 .4pt rgba(70,58,42,.24); }
+  .ipcell .cap{ font-size:6.4pt; color:var(--faint); letter-spacing:.8px; margin-top:1.4mm; }
+
+  .specs{ display:grid; grid-template-columns:repeat(4,1fr); column-gap:8mm;
+          margin-top:7mm; padding-top:4mm; border-top:.4pt solid var(--line); }
+  .specs .sp-h{ font-size:6.2pt; letter-spacing:1.8px; color:var(--faint); margin-bottom:1.6mm; }
+  .specs .sp-b{ font-size:6.9pt; line-height:1.85; color:var(--body); }
+
+  .other{ margin-top:7mm; padding-top:4mm; border-top:.4pt solid var(--line); }
+  .other .ot-h{ font-size:6.2pt; letter-spacing:1.8px; color:var(--faint); margin-bottom:2.2mm; }
+  .other .ot-r{ display:flex; align-items:baseline; gap:4mm; padding:1.5mm 0;
+                border-bottom:.4pt dashed rgba(70,58,42,.22); font-size:6.8pt; line-height:1.7; }
+  .other .ot-r i{ font-style:normal; color:var(--accent); letter-spacing:1px; width:16mm; flex:none; }
+  .other .ot-r span{ color:var(--body); flex:1; }
+  .other .ot-r b{ font-family:Georgia,serif; font-weight:400; font-size:6.2pt; color:var(--faint); }
+
+  /* 联系方式 */
+  .end{ display:flex; align-items:flex-end; justify-content:space-between; }
+  .end h3{ font-family:Georgia,serif; font-style:italic; font-weight:400; font-size:20pt; color:var(--accent); }
+  .end .c{ font-size:7pt; line-height:2.1; color:var(--muted); text-align:right; }
+  .end .c b{ color:var(--ink); font-weight:600; }
+</style>
+</head>
+<body>
+
+<!-- ============ P.01 封面 ============ -->
+<div class="sheet">
+  <div class="ph"><div class="l">Selected Works</div><div class="r">URBAN PLANNING · 2026</div></div>
+
+  <div class="cover">
+    <div>
+      <div class="kick">Portfolio / 2026</div>
+      <h1>Selected<br><em>Works</em></h1>
+      <div class="cn">黄 宇 顺</div>
+      <div class="sub">Huang Yushun · 城乡规划</div>
+      <div class="rule"></div>
+      <div class="meta">
+        <b>海口经济学院</b>　雅和设计工程学院<br>
+        城乡规划专业　2024.09 — 2028.06
+      </div>
+
+      <div class="toc">
+        <div class="tr"><span class="tn">01</span><span class="tt">高山社区村庄建设规划</span><span class="tp">16 plates</span></div>
+        <div class="tr"><span class="tn">02</span><span class="tt">高山村文旅 IP「高高」</span><span class="tp">character</span></div>
+        <div class="tr"><span class="tn">03</span><span class="tt">时序历 StackCal</span><span class="tp">web</span></div>
+      </div>
+    </div>
+    <div class="cvimg">
+      <img src="pf/p01_总平面.jpg" alt="">
+      <div class="cvcap">海口高山社区村庄规划 · 总平面图</div>
+    </div>
+  </div>
+
+  <div class="pf"><div class="line"></div><div class="n">01 / 06</div></div>
+</div>
+
+<!-- ============ P.02 高山村规划 · 概览 ============ -->
+<div class="sheet">
+  <div class="ph"><div class="l">01 · Village Planning</div><div class="r">HAIKOU · GAOSHAN VILLAGE</div></div>
+
+  <div class="shead">
+    <div>
+      <div class="num">01</div>
+      <h2>海口高山社区村庄建设规划</h2>
+      <div class="en">VILLAGE CONSTRUCTION PLANNING · 2024—2035</div>
+    </div>
+    <div class="rt">
+      课程设计 · 《村庄规划》<br>
+      <b>主创</b>　图件编制 · 汇报排版<br>
+      2026.09 — 2026.11
+    </div>
+  </div>
+
+  <div class="ov">
+    <div class="big"><img src="pf/p02_国土空间.jpg" alt=""></div>
+    <div>
+      <div class="note">
+        以 <b>425 亩</b>美丽乡村改造范围为基础，完成村域国土空间、道路交通、产业、历史文化保护等
+        <b>16 张</b>规划图件的编制。现状建设用地 <b>20.65 ha</b>、人均 <b>169.54 ㎡</b>，
+        经整合调出后规划建设用地 <b>23.02 ha</b>。
+        <br><br>
+        梳理千年古村「九牧重光」文脉 —— 宋元九位林姓进士，将历史文化资源保护与旅游路线落到图面。
+      </div>
+      <div class="kv">
+        <div class="r"><div class="k">规划范围</div><div class="v"><s>425</s> 亩</div></div>
+        <div class="r"><div class="k">现状建设用地</div><div class="v"><s>20.65</s> ha</div></div>
+        <div class="r"><div class="k">人均建设用地</div><div class="v"><s>169.54</s> ㎡</div></div>
+        <div class="r"><div class="k">规划建设用地</div><div class="v"><s>23.02</s> ha</div></div>
+        <div class="r"><div class="k">图件数量</div><div class="v"><s>16</s> 张</div></div>
+      </div>
+
+      <div class="plateset">
+        <div class="ps-h">图件体系</div>
+        <div class="ps-r"><i>现状分析</i><span>用地整理 · 历史文化 · 风貌</span></div>
+        <div class="ps-r"><i>规划结构</i><span>总平面 · 国土空间 · 功能分区</span></div>
+        <div class="ps-r"><i>专项规划</i><span>产业 · 交通 · 设施 · 景观</span></div>
+        <div class="ps-r"><i>实施管控</i><span>旅游路线 · 近期建设</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pf"><div class="line"></div><div class="n">02 / 06</div></div>
+</div>
+
+<!-- ============ P.03 图件 01–08 ============ -->
+<div class="sheet">
+  <div class="ph"><div class="l">01 · Plates 01—08</div><div class="r">GAOSHAN VILLAGE · PLANNING PLATES</div></div>
+
+  <div class="shead" style="margin-bottom:5mm;">
+    <div>
+      <h2 style="font-size:13pt;">图件 01 — 08</h2>
+      <div class="en">SITE ANALYSIS &amp; STRUCTURE</div>
+    </div>
+    <div class="rt" style="font-size:6.4pt;">图纸均按 1:2000 比例绘制<br>含指北针、比例尺与图例</div>
+  </div>
+
+  <div class="grid">
+    <div class="cell"><div class="im"><img src="pf/p01_总平面.jpg"></div><div class="cap"><span class="no">01</span><span class="tx">总平面图</span></div></div>
+    <div class="cell"><div class="im"><img src="pf/p02_国土空间.jpg"></div><div class="cap"><span class="no">02</span><span class="tx">村域国土空间规划</span></div></div>
+    <div class="cell"><div class="im"><img src="pf/p03_功能分区.jpg"></div><div class="cap"><span class="no">03</span><span class="tx">功能分区</span></div></div>
+    <div class="cell"><div class="im"><img src="pf/p04_用地规划.jpg"></div><div class="cap"><span class="no">04</span><span class="tx">建设用地规划</span></div></div>
+    <div class="cell"><div class="im"><img src="pf/p05_规划结构.jpg"></div><div class="cap"><span class="no">05</span><span class="tx">规划结构</span></div></div>
+    <div class="cell"><div class="im"><img src="pf/p06_产业.jpg"></div><div class="cap"><span class="no">06</span><span class="tx">产业规划</span></div></div>
+    <div class="cell"><div class="im"><img src="pf/p07_道路交通.jpg"></div><div class="cap"><span class="no">07</span><span class="tx">道路交通</span></div></div>
+    <div class="cell"><div class="im"><img src="pf/p08_公共设施.jpg"></div><div class="cap"><span class="no">08</span><span class="tx">公共设施</span></div></div>
+  </div>
+
+  <div class="pf"><div class="line"></div><div class="n">03 / 06</div></div>
+</div>
+
+<!-- ============ P.04 图件 09–16 ============ -->
+<div class="sheet">
+  <div class="ph"><div class="l">01 · Plates 09—16</div><div class="r">GAOSHAN VILLAGE · PLANNING PLATES</div></div>
+
+  <div class="shead" style="margin-bottom:5mm;">
+    <div>
+      <h2 style="font-size:13pt;">图件 09 — 16</h2>
+      <div class="en">LANDSCAPE · HERITAGE · IMPLEMENTATION</div>
+    </div>
+    <div class="rt" style="font-size:6.4pt;">由现状调研至近期建设<br>覆盖规划全流程</div>
+  </div>
+
+  <div class="grid">
+    <div class="cell"><div class="im"><img src="pf/p09_公共空间.jpg"></div><div class="cap"><span class="no">09</span><span class="tx">公共空间</span></div></div>
+    <div class="cell"><div class="im"><img src="pf/p10_景观绿化.jpg"></div><div class="cap"><span class="no">10</span><span class="tx">景观绿化</span></div></div>
+    <div class="cell"><div class="im"><img src="pf/p11_旅游路线.jpg"></div><div class="cap"><span class="no">11</span><span class="tx">旅游路线</span></div></div>
+    <div class="cell"><div class="im"><img src="pf/p12_风貌引导.jpg"></div><div class="cap"><span class="no">12</span><span class="tx">风貌引导</span></div></div>
+    <div class="cell"><div class="im"><img src="pf/p13_历史文化.jpg"></div><div class="cap"><span class="no">13</span><span class="tx">历史文化保护</span></div></div>
+    <div class="cell"><div class="im"><img src="pf/p14_近期建设.jpg"></div><div class="cap"><span class="no">14</span><span class="tx">近期建设项目</span></div></div>
+    <div class="cell"><div class="im"><img src="pf/p15_用地整理.jpg"></div><div class="cap"><span class="no">15</span><span class="tx">用地整理分析</span></div></div>
+    <div class="cell"><div class="im"><img src="pf/p16_基础设施.jpg"></div><div class="cap"><span class="no">16</span><span class="tx">基础设施</span></div></div>
+  </div>
+
+  <div class="pf"><div class="line"></div><div class="n">04 / 06</div></div>
+</div>
+
+<!-- ============ P.05 IP ============ -->
+<div class="sheet">
+  <div class="ph"><div class="l">02 · Cultural IP</div><div class="r">GAOSHAN VILLAGE · CHARACTER DESIGN</div></div>
+
+  <div class="shead" style="margin:7mm 0 5mm;">
+    <div>
+      <div class="num">02</div>
+      <h2>高山村文旅 IP「高高」</h2>
+      <div class="en">THE WHITE GOOSE MESSENGER · 15-PAGE PROPOSAL</div>
+    </div>
+    <div class="rt">
+      独立完成 · 形象与宣传方案<br>
+      <b>15 页</b>　2026.10 — 2026.11<br>
+      形象 · 配件 · 材质 · 场景
+    </div>
+  </div>
+
+  <div class="ipg">
+    <div class="ipcell"><img src="pf/ip01_主形象.jpg" style="height:73mm;object-fit:cover;object-position:center 18%;"><div class="cap">主形象 · 学士帽与绿披风</div></div>
+    <div class="ipcell"><img src="pf/ip02_分解.jpg" style="height:73mm;object-fit:cover;"><div class="cap">形象分解 · 配件与道具</div></div>
+    <div class="ipcell"><img src="pf/ip03_材质.jpg" style="height:73mm;object-fit:cover;"><div class="cap">材质规范 · 羽毛 / 布 / 木</div></div>
+  </div>
+
+  <div class="ipg" style="margin-top:4mm;">
+    <div class="ipcell"><img src="pf/ip04_牌坊.jpg" style="height:46mm;object-fit:cover;"><div class="cap">场景 · 村口牌坊</div></div>
+    <div class="ipcell"><img src="pf/ip05_村口.jpg" style="height:46mm;object-fit:cover;"><div class="cap">场景 · 古厝院落</div></div>
+    <div class="ipcell"><img src="pf/ip06_稻田.jpg" style="height:46mm;object-fit:cover;"><div class="cap">场景 · 稻田与椰林</div></div>
+  </div>
+
+  <div class="pf"><div class="line"></div><div class="n">05 / 06</div></div>
+</div>
+
+<!-- ============ P.06 数字作品 + 封底 ============ -->
+<div class="sheet">
+  <div class="ph"><div class="l">03 · Digital</div><div class="r">WEB · VISUALIZATION</div></div>
+
+  <div class="shead" style="margin:7mm 0 5mm;">
+    <div>
+      <div class="num">03</div>
+      <h2>时序历 StackCal</h2>
+      <div class="en">CAMPUS AI HACKATHON · TEAM OF THREE</div>
+    </div>
+    <div class="rt">
+      小队「时序栈」· 3 人<br>
+      <b>2026.11</b>　校园迷你 AI 黑客松<br>
+      学习效率赛道
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 62mm;column-gap:10mm;align-items:start;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:4mm;">
+      <div class="ipcell">
+        <img src="pf/cal01.jpg" style="width:100%;height:60mm;object-fit:cover;object-position:top;box-shadow:0 0 0 .4pt rgba(70,58,42,.24);">
+        <div class="cap">今日视图 · 课程与倒计时</div>
+      </div>
+      <div class="ipcell">
+        <img src="pf/cal02.jpg" style="width:100%;height:60mm;object-fit:cover;object-position:top;box-shadow:0 0 0 .4pt rgba(70,58,42,.24);">
+        <div class="cap">周视图 · 24 小时时间轴</div>
+      </div>
+    </div>
+    <div class="note" style="font-size:7.1pt;">
+      单文件 HTML、零依赖：课表解析后生成 <b>ICS 订阅源</b>，全班手机日历一键同步。
+      断网可渲染，四学段自适应，无需安装任何应用。
+      <br><br>
+      另完成《林深见灯》3D 森林小屋 —— Three.js 程序化建模，
+      含轨道交互与实时光影，浏览器直接运行。
+    </div>
+  </div>
+
+  <div class="specs">
+    <div>
+      <div class="sp-h">架构</div>
+      <div class="sp-b">单个 HTML 文件<br>无第三方运行时</div>
+    </div>
+    <div>
+      <div class="sp-h">数据</div>
+      <div class="sp-b">课表 → ICS 订阅源<br>跨设备日历同步</div>
+    </div>
+    <div>
+      <div class="sp-h">兼容</div>
+      <div class="sp-b">四学段自适应<br>断网仍可渲染</div>
+    </div>
+    <div>
+      <div class="sp-h">协作</div>
+      <div class="sp-b">小队 3 人<br>学习效率赛道</div>
+    </div>
+  </div>
+
+  <div class="other">
+    <div class="ot-h">其他作品</div>
+    <div class="ot-r"><i>三维建模</i><span>骑楼老街历史街区 · 高兴里商业街区 · 青年理想社区三组 SketchUp 模型，配套剖立面 CAD 与材质贴图</span><b>2025.03</b></div>
+    <div class="ot-r"><i>网页 3D</i><span>《林深见灯》治愈系森林小屋，Three.js 程序化建模，轨道交互与实时光影</span><b>2026.11</b></div>
+    <div class="ot-r"><i>前期研判</i><span>高山村 SWOT 四象限与 SO／WO／ST／WT 交叉策略，16 页研判汇报</span><b>2026.09</b></div>
+  </div>
+
+  <div style="margin-top:auto;padding-top:6mm;">
+    <div class="end">
+      <div>
+        <h3>Thank you.</h3>
+        <div style="font-size:6.8pt;letter-spacing:1.6px;color:var(--faint);margin-top:2mm;">
+          黄宇顺 · 城乡规划 · 海口经济学院
+        </div>
+      </div>
+      <div class="c">
+        <b>199 8975 4234</b><br>
+        3395529132@qq.com<br>
+        海南 · 海口
+      </div>
+    </div>
+    <div class="pf" style="padding-top:4mm;"><div class="line"></div><div class="n">06 / 06</div></div>
+  </div>
+</div>
+
+</body>
+</html>

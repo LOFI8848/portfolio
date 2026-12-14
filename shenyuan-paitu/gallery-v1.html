@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>深渊牌途 · 第一优先级美术稿</title>
+<style>
+  :root{
+    --ink:#161513; --ink-2:#4a463f; --ink-3:#8b8478;
+    --paper:#f7f5f0; --card:#ffffff; --line:#e2ddd2;
+    --gold:#c9a13a; --blood:#8b2f2f; --ash:#3a3630; --bone:#d8d2c4; --moss:#4a6b5c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC",Georgia,serif;
+    -webkit-font-smoothing:antialiased; padding:56px 40px 80px;
+  }
+  .wrap{max-width:1280px;margin:0 auto}
+  header{border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:36px}
+  .kicker{font-size:11px;letter-spacing:.32em;color:var(--ink-3);text-transform:uppercase;margin-bottom:14px}
+  h1{font-size:44px;font-weight:800;letter-spacing:-.01em;line-height:1.1}
+  h1 span{color:var(--gold)}
+  .sub{margin-top:12px;font-size:13.5px;color:var(--ink-2);line-height:1.75;max-width:760px}
+  .meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:20px;font-size:11.5px;letter-spacing:.06em;color:var(--ink-3)}
+  .meta b{color:var(--ink);font-weight:600}
+
+  .palette{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 44px}
+  .sw{display:flex;align-items:center;gap:9px;font-size:11px;color:var(--ink-2);letter-spacing:.04em}
+  .sw i{width:26px;height:26px;border-radius:2px;display:block;border:1px solid rgba(0,0,0,.08)}
+
+  h2{font-size:13px;letter-spacing:.2em;color:var(--ink-3);font-weight:600;
+     border-left:3px solid var(--gold);padding-left:12px;margin:0 0 24px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:26px;margin-bottom:52px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:3px;overflow:hidden;
+        transition:box-shadow .22s ease, transform .22s ease;cursor:zoom-in}
+  .card:hover{box-shadow:0 14px 34px -12px rgba(22,21,19,.28);transform:translateY(-2px)}
+  .thumb{background:#080807;position:relative;overflow:hidden}
+  .thumb img{width:100%;display:block}
+  .thumb.wide img{aspect-ratio:3/2;object-fit:cover}
+  .thumb.tall img{aspect-ratio:2/3;object-fit:cover}
+  .no{position:absolute;top:8px;left:8px;font-family:ui-monospace,monospace;font-size:10px;
+      letter-spacing:.1em;color:rgba(216,210,196,.62);background:rgba(0,0,0,.42);
+      padding:2px 6px;border-radius:2px;backdrop-filter:blur(4px)}
+  .info{padding:12px 14px 14px;border-top:1px solid var(--line)}
+  .info h3{font-size:14.5px;font-weight:700;letter-spacing:.01em}
+  .info .cat{font-size:10.5px;color:var(--ink-3);letter-spacing:.1em;margin-top:5px}
+  .info .fn{font-family:ui-monospace,monospace;font-size:10px;color:var(--ink-3);margin-top:8px;
+            word-break:break-all;opacity:.85}
+
+  .note{background:#fff;border:1px solid var(--line);border-left:3px solid var(--blood);
+        padding:18px 22px;border-radius:2px;margin-bottom:44px}
+  .note h4{font-size:12px;letter-spacing:.16em;color:var(--blood);margin-bottom:10px}
+  .note ul{list-style:none;font-size:12.5px;line-height:1.95;color:var(--ink-2)}
+  .note li::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;
+                   background:var(--ink-3);vertical-align:middle;margin-right:10px}
+
+  footer{border-top:1px solid var(--line);padding-top:18px;font-size:11px;color:var(--ink-3);letter-spacing:.06em}
+
+  #lb{position:fixed;inset:0;background:rgba(10,9,8,.94);display:none;align-items:center;
+      justify-content:center;z-index:99;padding:40px;cursor:zoom-out}
+  #lb.on{display:flex}
+  #lb img{max-width:92vw;max-height:88vh;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">Abyss Card Path · Art Review Sheet</div>
+    <h1>深渊牌途 <span>·</span> 第一优先级美术稿</h1>
+    <p class="sub">按提示词库第七节优先级出图：BOSS、前三幕各一张使徒、深渊战斗背景、破败教堂。
+      全部为黑暗哥特油画方向，统一挂载「ultra detailed, volumetric lighting, masterpiece quality」正向后缀与全套负面词。</p>
+    <div class="meta">
+      <span>出图数量 <b>6</b></span>
+      <span>立绘尺寸 <b>1024 × 1536</b></span>
+      <span>场景尺寸 <b>1536 × 1024</b></span>
+      <span>统一负面词 <b>已挂载</b></span>
+    </div>
+  </header>
+
+  <div class="palette">
+    <div class="sw"><i style="background:#c9a13a"></i>旧金 #c9a13a</div>
+    <div class="sw"><i style="background:#8b2f2f"></i>腐血 #8b2f2f</div>
+    <div class="sw"><i style="background:#3a3630"></i>烟灰 #3a3630</div>
+    <div class="sw"><i style="background:#d8d2c4"></i>骨白 #d8d2c4</div>
+    <div class="sw"><i style="background:#0e0d0c"></i>深渊黑 #0e0d0c</div>
+    <div class="sw"><i style="background:#4a6b5c"></i>幽冥青 #4a6b5c</div>
+  </div>
+
+  <div class="note">
+    <h4>待确认事项</h4>
+    <ul>
+      <li>每张图右下角带平台强制水印「AI生成 WORKBUDDY」，与提示词库「无文字」要求冲突，需要的话我可以做局部修补去掉。</li>
+      <li>西门首版脚部被切出画面，已重出一版，现为完整全身。</li>
+      <li>彼得一版多了一支长矛（提示词未要求），视觉上符合「战士祭司」设定，先保留了。</li>
+    </ul>
+  </div>
+
+  <h2>敌人立绘</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="thumb tall"><span class="no">13</span><img src="final/13_god_the_fallen.png" alt="至高的堕落者"></div>
+      <div class="info"><h3>至高的堕落者 · 上帝</h3><div class="cat">最终 BOSS</div><div class="fn">13_god_the_fallen.png</div></div>
+    </div>
+    <div class="card">
+      <div class="thumb tall"><span class="no">01</span><img src="final/01_peter.png" alt="彼得"></div>
+      <div class="info"><h3>彼得 · 磐石</h3><div class="cat">第一使徒</div><div class="fn">01_peter.png</div></div>
+    </div>
+    <div class="card">
+      <div class="thumb tall"><span class="no">08</span><img src="final/08_matthew.png" alt="马太"></div>
+      <div class="info"><h3>马太 · 税吏</h3><div class="cat">第三幕</div><div class="fn">08_matthew.png</div></div>
+    </div>
+    <div class="card">
+      <div class="thumb tall"><span class="no">11</span><img src="final/11_simon.png" alt="西门"></div>
+      <div class="info"><h3>西门 · 奋锐党人</h3><div class="cat">第二幕</div><div class="fn">11_simon.png</div></div>
+    </div>
+  </div>
+
+  <h2>场景背景</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="thumb wide"><span class="no">20</span><img src="final/20_abyss.png" alt="深渊"></div>
+      <div class="info"><h3>深渊</h3><div class="cat">战斗背景 · 通用</div><div class="fn">20_abyss.png</div></div>
+    </div>
+    <div class="card">
+      <div class="thumb wide"><span class="no">18</span><img src="final/18_ruined_cathedral.png" alt="破败的教堂"></div>
+      <div class="info"><h3>破败的教堂</h3><div class="cat">休息节点</div><div class="fn">18_ruined_cathedral.png</div></div>
+    </div>
+  </div>
+
+  <footer>深渊牌途 v6 · 美术提示词库 v1 · 本页为出图校对用，点击任意图片可放大</footer>
+</div>
+
+<div id="lb"><img id="lbimg" src="" alt=""></div>
+<script>
+  const lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg');
+  document.querySelectorAll('.card').forEach(c => {
+    c.addEventListener('click', () => {
+      lbimg.src = c.querySelector('img').src;
+      lb.classList.add('on');
+    });
+  });
+  lb.addEventListener('click', () => lb.classList.remove('on'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+</script>
+</body>
+</html>

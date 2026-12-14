@@ -1,0 +1,28 @@
+{
+  "name": "dongyuan-canteen",
+  "version": "1.0.0",
+  "description": "东苑食堂三维档口导览：Vue3 + TresJS 声明式场景，点击档口查看信息面板与菜单卡片",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite --port 5178",
+    "build": "vite build",
+    "preview": "vite preview --port 4180",
+    "shot": "node scripts/capture.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "private": "true",
+  "dependencies": {
+    "@tresjs/cientos": "^5.13.0",
+    "@tresjs/core": "^5.12.0",
+    "three": "^0.187.0",
+    "vue": "^3.5.46"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.11",
+    "puppeteer-core": "^25.18.1",
+    "vite": "^8.3.8"
+  }
+}

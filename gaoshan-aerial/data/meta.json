@@ -1,0 +1,47 @@
+{
+ "region_gcj02": [
+  110.47,
+  19.99,
+  110.512,
+  20.026
+ ],
+ "source": "AMap satellite tiles (style=6) + road/label tiles (style=8), z18",
+ "sat": {
+  "path": "C:\\Users\\39731\\WorkBuddy\\2026-12-11-14-46-38\\gaoshan-aerial\\work\\data\\sat_z18.png",
+  "z": 18,
+  "style": 6,
+  "x0": 211513,
+  "y0": 116183,
+  "x1": 211544,
+  "y1": 116211,
+  "size": [
+   8192,
+   7424
+  ],
+  "lon_min": 110.46890258789062,
+  "lon_max": 110.51284790039062,
+  "lat_min": 19.98883630238079,
+  "lat_max": 20.026258178559484,
+  "tiles": 928,
+  "fails": 0
+ },
+ "road": {
+  "path": "C:\\Users\\39731\\WorkBuddy\\2026-12-11-14-46-38\\gaoshan-aerial\\work\\data\\road_z18.png",
+  "z": 18,
+  "style": 8,
+  "x0": 211513,
+  "y0": 116183,
+  "x1": 211544,
+  "y1": 116211,
+  "size": [
+   8192,
+   7424
+  ],
+  "lon_min": 110.46890258789062,
+  "lon_max": 110.51284790039062,
+  "lat_min": 19.98883630238079,
+  "lat_max": 20.026258178559484,
+  "tiles": 928,
+  "fails": 0
+ }
+}

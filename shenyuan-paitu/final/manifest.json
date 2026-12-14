@@ -1,0 +1,44 @@
+[
+  {
+    "file": "13_god_the_fallen.png",
+    "no": "13",
+    "name": "至高的堕落者 · 上帝",
+    "cat": "最终 BOSS",
+    "size": "1024x1536"
+  },
+  {
+    "file": "01_peter.png",
+    "no": "01",
+    "name": "彼得 · 磐石·第一使徒",
+    "cat": "敌人立绘",
+    "size": "1024x1536"
+  },
+  {
+    "file": "08_matthew.png",
+    "no": "08",
+    "name": "马太 · 税吏",
+    "cat": "敌人立绘",
+    "size": "1024x1536"
+  },
+  {
+    "file": "11_simon.png",
+    "no": "11",
+    "name": "西门 · 奋锐党人",
+    "cat": "敌人立绘（重出）",
+    "size": "1024x1536"
+  },
+  {
+    "file": "20_abyss.png",
+    "no": "20",
+    "name": "深渊 · 战斗背景",
+    "cat": "场景",
+    "size": "1536x1024"
+  },
+  {
+    "file": "18_ruined_cathedral.png",
+    "no": "18",
+    "name": "破败的教堂 · 休息节点",
+    "cat": "场景",
+    "size": "1536x1024"
+  }
+]

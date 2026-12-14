@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>深渊牌途 · 视觉体系 v2 再设计</title>
+<style>
+  :root{
+    --ink:#141311; --ink-2:#4d4841; --ink-3:#8d8579;
+    --paper:#f6f4ef; --card:#fff; --line:#e1dcd1;
+    --gold:#c9a13a; --blood:#8b2f2f; --moss:#4a6b5c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC",Georgia,serif;
+    -webkit-font-smoothing:antialiased; padding:54px 40px 76px; line-height:1.6;
+  }
+  .wrap{max-width:1320px;margin:0 auto}
+
+  header{border-bottom:2px solid var(--ink);padding-bottom:24px;margin-bottom:40px}
+  .kicker{font-size:10.5px;letter-spacing:.34em;color:var(--ink-3);margin-bottom:16px}
+  h1{font-size:46px;font-weight:800;letter-spacing:-.015em;line-height:1.12}
+  h1 em{font-style:normal;color:var(--gold)}
+  .lede{margin-top:14px;font-size:13.5px;color:var(--ink-2);max-width:790px;line-height:1.8}
+  .stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:22px;font-size:11px;letter-spacing:.07em;color:var(--ink-3)}
+  .stats b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+
+  h2{font-size:12px;letter-spacing:.22em;color:var(--ink-3);font-weight:600;
+     border-left:3px solid var(--gold);padding-left:12px;margin:0 0 22px;text-transform:uppercase}
+
+  .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1px;
+       background:var(--line);border:1px solid var(--line);margin-bottom:56px}
+  .why div{background:#fff;padding:18px 18px 20px}
+  .why h4{font-size:12.5px;font-weight:700;margin-bottom:8px;letter-spacing:.02em}
+  .why h4 span{color:var(--gold);font-family:ui-monospace,monospace;font-size:10px;margin-right:6px}
+  .why p{font-size:11.5px;color:var(--ink-2);line-height:1.75}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:28px;margin-bottom:56px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:2px;overflow:hidden;
+        transition:box-shadow .24s ease,transform .24s ease}
+  .card:hover{box-shadow:0 16px 38px -14px rgba(20,19,17,.3);transform:translateY(-2px)}
+  .stage{position:relative;background:#070706;overflow:hidden}
+  .stage img{width:100%;display:block;transition:opacity .18s ease}
+  .stage.wide img{aspect-ratio:3/2;object-fit:cover}
+  .stage.tall img{aspect-ratio:2/3;object-fit:cover}
+  .tag{position:absolute;top:9px;left:9px;font-family:ui-monospace,monospace;font-size:10px;
+       letter-spacing:.1em;color:rgba(216,210,196,.6);background:rgba(0,0,0,.45);
+       padding:2px 7px;border-radius:2px;backdrop-filter:blur(4px)}
+  .ver{position:absolute;top:9px;right:9px;font-family:ui-monospace,monospace;font-size:9.5px;
+       letter-spacing:.12em;padding:2px 7px;border-radius:2px;
+       background:rgba(201,161,58,.9);color:#141311;font-weight:700}
+  .ver.v1{background:rgba(120,112,100,.82);color:#f6f4ef}
+
+  .body{padding:13px 15px 15px;border-top:1px solid var(--line)}
+  .body h3{font-size:14.5px;font-weight:700;letter-spacing:.01em}
+  .body .cat{font-size:10px;color:var(--ink-3);letter-spacing:.12em;margin-top:5px}
+  .row{display:flex;align-items:center;justify-content:space-between;margin-top:11px;gap:10px}
+  .fn{font-family:ui-monospace,monospace;font-size:9.5px;color:var(--ink-3);word-break:break-all}
+  .tog{border:1px solid var(--line);background:#faf9f5;color:var(--ink-2);font-family:inherit;
+       font-size:10.5px;letter-spacing:.08em;padding:4px 10px;border-radius:2px;cursor:pointer;
+       white-space:nowrap;transition:.16s}
+  .tog:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+  .strip{background:#fff;border:1px solid var(--line);padding:26px 28px;margin-bottom:52px}
+  .strip .hd{font-size:11px;letter-spacing:.16em;color:var(--ink-3);margin-bottom:18px}
+  .strip .row2{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end}
+  .mini{text-align:center}
+  .mini img{display:block;border:1px solid #000;background:#070706}
+  .mini span{display:block;font-size:9px;color:var(--ink-3);letter-spacing:.06em;margin-top:7px;
+             font-family:ui-monospace,monospace}
+
+  .notes{background:#fff;border:1px solid var(--line);border-left:3px solid var(--moss);
+         padding:20px 24px;margin-bottom:34px}
+  .notes h4{font-size:11.5px;letter-spacing:.16em;color:var(--moss);margin-bottom:12px}
+  .notes ul{list-style:none;font-size:12px;color:var(--ink-2);line-height:1.95}
+  .notes li{padding-left:16px;position:relative}
+  .notes li::before{content:"";position:absolute;left:0;top:.72em;width:4px;height:4px;
+                    border-radius:50%;background:var(--ink-3)}
+  .notes b{color:var(--ink)}
+
+  footer{border-top:1px solid var(--line);padding-top:18px;font-size:10.5px;color:var(--ink-3);letter-spacing:.06em}
+
+  #lb{position:fixed;inset:0;background:rgba(9,8,7,.95);display:none;align-items:center;
+      justify-content:center;z-index:99;padding:36px;cursor:zoom-out}
+  #lb.on{display:flex}
+  #lb img{max-width:92vw;max-height:90vh;box-shadow:0 30px 80px rgba(0,0,0,.75)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">Abyss Card Path · Visual System v2 / Redesign Pass</div>
+    <h1>深渊牌途 <em>·</em> 视觉体系再设计</h1>
+    <p class="lede">以 v1 六张成图为底稿重画，保身份、重做结构与质感。四条硬约束贯穿全套：单一主光加一道背后轮廓光、背景压到近黑、
+      细节按「脸—英雄道具—大色块」三级分配、每个角色给一个只有他会做的姿势母题。</p>
+    <div class="stats">
+      <span>再设计 <b>6 张</b></span>
+      <span>立绘 <b>1024 × 1536</b></span>
+      <span>场景 <b>1536 × 1024</b></span>
+      <span>水印 <b>已去除</b></span>
+      <span>卡面尺寸 <b>已验证</b></span>
+    </div>
+  </header>
+
+  <h2>再设计的五条依据</h2>
+  <div class="why">
+    <div>
+      <h4><span>01</span>明度结构</h4>
+      <p>背景压到 0–12% 亮度，单一暖主光（左上）+ 一道冷轮廓光。禁止两侧对称打光，暗部不靠提亮、靠留黑。</p>
+    </div>
+    <div>
+      <h4><span>02</span>细节预算</h4>
+      <p>高细节只给脸和一件英雄道具，腰以下一律简化成大色块。v1 那种「满身挂件」的做法直接砍掉。</p>
+    </div>
+    <div>
+      <h4><span>03</span>姿势母题</h4>
+      <p>彼得把盾当拐杖撑着起身、马太把天平一端压下去、西门重心压在后腿。同一个动作重复出现，才有品牌感。</p>
+    </div>
+    <div>
+      <h4><span>04</span>材质分层</h4>
+      <p>亮部厚涂见笔触，暗部薄罩染透出亚麻布纹与凡尼斯泛黄。金属的高光必须有一处断裂，不做均匀渐变。</p>
+    </div>
+    <div>
+      <h4><span>05</span>边缘处理</h4>
+      <p>受光侧轮廓锐，背光侧轮廓主动融进黑。省掉一圈描边式的硬边，画面才不像抠图贴上去的。</p>
+    </div>
+  </div>
+
+  <h2>敌人立绘</h2>
+  <div class="grid">
+
+    <div class="card" data-v2="redesign/final_v2/13_god_the_fallen_v2.png" data-v1="final/13_god_the_fallen.png">
+      <div class="stage tall">
+        <span class="tag">13</span><span class="ver">V2</span>
+        <img src="redesign/final_v2/13_god_the_fallen_v2.png" alt="至高的堕落者">
+      </div>
+      <div class="body">
+        <h3>至高的堕落者 · 上帝</h3>
+        <div class="cat">最终 BOSS</div>
+        <div class="row"><span class="fn">13_god_the_fallen_v2.png</span><button class="tog">看 V1</button></div>
+      </div>
+    </div>
+
+    <div class="card" data-v2="redesign/final_v2/01_peter_v2.png" data-v1="final/01_peter.png">
+      <div class="stage tall">
+        <span class="tag">01</span><span class="ver">V2</span>
+        <img src="redesign/final_v2/01_peter_v2.png" alt="彼得">
+      </div>
+      <div class="body">
+        <h3>彼得 · 磐石</h3>
+        <div class="cat">第一使徒 · 第一幕</div>
+        <div class="row"><span class="fn">01_peter_v2.png</span><button class="tog">看 V1</button></div>
+      </div>
+    </div>
+
+    <div class="card" data-v2="redesign/final_v2/08_matthew_v2.png" data-v1="final/08_matthew.png">
+      <div class="stage tall">
+        <span class="tag">08</span><span class="ver">V2</span>
+        <img src="redesign/final_v2/08_matthew_v2.png" alt="马太">
+      </div>
+      <div class="body">
+        <h3>马太 · 税吏</h3>
+        <div class="cat">第三幕</div>
+        <div class="row"><span class="fn">08_matthew_v2.png</span><button class="tog">看 V1</button></div>
+      </div>
+    </div>
+
+    <div class="card" data-v2="redesign/final_v2/11_simon_v2.png" data-v1="final/11_simon.png">
+      <div class="stage tall">
+        <span class="tag">11</span><span class="ver">V2</span>
+        <img src="redesign/final_v2/11_simon_v2.png" alt="西门">
+      </div>
+      <div class="body">
+        <h3>西门 · 奋锐党人</h3>
+        <div class="cat">第二幕</div>
+        <div class="row"><span class="fn">11_simon_v2.png</span><button class="tog">看 V1</button></div>
+      </div>
+    </div>
+
+  </div>
+
+  <h2>场景背景</h2>
+  <div class="grid">
+
+    <div class="card" data-v2="redesign/final_v2/20_abyss_v2.png" data-v1="final/20_abyss.png">
+      <div class="stage wide">
+        <span class="tag">20</span><span class="ver">V2</span>
+        <img src="redesign/final_v2/20_abyss_v2.png" alt="深渊">
+      </div>
+      <div class="body">
+        <h3>深渊</h3>
+        <div class="cat">战斗背景 · 通用</div>
+        <div class="row"><span class="fn">20_abyss_v2.png</span><button class="tog">看 V1</button></div>
+      </div>
+    </div>
+
+    <div class="card" data-v2="redesign/final_v2/18_ruined_cathedral_v2.png" data-v1="final/18_ruined_cathedral.png">
+      <div class="stage wide">
+        <span class="tag">18</span><span class="ver">V2</span>
+        <img src="redesign/final_v2/18_ruined_cathedral_v2.png" alt="破败的教堂">
+      </div>
+      <div class="body">
+        <h3>破败的教堂</h3>
+        <div class="cat">休息节点</div>
+        <div class="row"><span class="fn">18_ruined_cathedral_v2.png</span><button class="tog">看 V1</button></div>
+      </div>
+    </div>
+
+  </div>
+
+  <h2>卡面显示尺寸验证</h2>
+  <div class="strip">
+    <div class="hd">缩到 140px 宽（约等于卡牌在牌堆与手牌里的实际显示尺寸），检查脸和武器是否还认得出来</div>
+    <div class="row2">
+      <div class="mini"><img src="redesign/final_v2/thumb/13_god_the_fallen_v2.png" alt=""><span>13 · 上帝</span></div>
+      <div class="mini"><img src="redesign/final_v2/thumb/01_peter_v2.png" alt=""><span>01 · 彼得</span></div>
+      <div class="mini"><img src="redesign/final_v2/thumb/08_matthew_v2.png" alt=""><span>08 · 马太</span></div>
+      <div class="mini"><img src="redesign/final_v2/thumb/11_simon_v2.png" alt=""><span>11 · 西门</span></div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h4>过程中的两个判断</h4>
+    <ul>
+      <li><b>保真度选 medium 而不是 high。</b>先拿上帝和彼得各试一张：high 会把 v1 的结构和「满身金纹」原样锁死，等于没改；medium 才允许重排光影与简化下摆，所以后面四张统一用 medium。</li>
+      <li><b>自动剪影测试没做成。</b>本想「填成纯黑看外轮廓」，但这套画法刻意让背光侧融进黑（lost edge），阈值分割会把主体一起吞掉，结果是一堆碎块，不可用。改用卡面缩略图验证辨识度，更贴近真实用途。</li>
+      <li><b>水印。</b>平台在右下角固定渲染「AI生成 / WORKBUDDY」两行，与「画面无文字」冲突。已按固定锚点定位、只修补笔画像素去除，周围纹理未动。发布时如需合规标注，建议在游戏内单独声明 AI 生成内容。</li>
+    </ul>
+  </div>
+
+  <footer>深渊牌途 v6 · 视觉体系 v2 · 6 张再设计稿 · 规范见「美术再设计规范-v2.md」</footer>
+</div>
+
+<div id="lb"><img id="lbimg" src="" alt=""></div>
+<script>
+  // V1 / V2 切换
+  document.querySelectorAll('.card').forEach(card => {
+    const btn = card.querySelector('.tog');
+    const img = card.querySelector('.stage img');
+    const ver = card.querySelector('.ver');
+    let isV2 = true;
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      isV2 = !isV2;
+      img.src = isV2 ? card.dataset.v2 : card.dataset.v1;
+      ver.textContent = isV2 ? 'V2' : 'V1';
+      ver.classList.toggle('v1', !isV2);
+      btn.textContent = isV2 ? '看 V1' : '看 V2';
+    });
+  });
+
+  // 点击放大
+  const lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg');
+  document.querySelectorAll('.stage').forEach(s => {
+    s.addEventListener('click', () => {
+      lbimg.src = s.querySelector('img').src;
+      lb.classList.add('on');
+    });
+  });
+  lb.addEventListener('click', () => lb.classList.remove('on'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+</script>
+</body>
+</html>

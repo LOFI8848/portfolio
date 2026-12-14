@@ -1,0 +1,56 @@
+[
+  {
+    "file": "13_god_the_fallen_v2.png",
+    "no": "13",
+    "name": "至高的堕落者 · 上帝",
+    "cat": "BOSS",
+    "size": "1024x1536",
+    "thumb": "thumb/13_god_the_fallen_v2.png",
+    "lit_ratio": 0.0502
+  },
+  {
+    "file": "01_peter_v2.png",
+    "no": "01",
+    "name": "彼得 · 磐石",
+    "cat": "立绘",
+    "size": "1024x1536",
+    "thumb": "thumb/01_peter_v2.png",
+    "lit_ratio": 0.0465
+  },
+  {
+    "file": "08_matthew_v2.png",
+    "no": "08",
+    "name": "马太 · 税吏",
+    "cat": "立绘",
+    "size": "1024x1536",
+    "thumb": "thumb/08_matthew_v2.png",
+    "lit_ratio": 0.0852
+  },
+  {
+    "file": "11_simon_v2.png",
+    "no": "11",
+    "name": "西门 · 奋锐党人",
+    "cat": "立绘",
+    "size": "1024x1536",
+    "thumb": "thumb/11_simon_v2.png",
+    "lit_ratio": 0.0193
+  },
+  {
+    "file": "20_abyss_v2.png",
+    "no": "20",
+    "name": "深渊",
+    "cat": "场景",
+    "size": "1536x1024",
+    "thumb": "thumb/20_abyss_v2.png",
+    "lit_ratio": 0.0023
+  },
+  {
+    "file": "18_ruined_cathedral_v2.png",
+    "no": "18",
+    "name": "破败的教堂",
+    "cat": "场景",
+    "size": "1536x1024",
+    "thumb": "thumb/18_ruined_cathedral_v2.png",
+    "lit_ratio": 0.0729
+  }
+]
